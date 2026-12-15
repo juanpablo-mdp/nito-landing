@@ -1,5 +1,5 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { render } from '../dist-ssr/entry-server.js';
+import { render, resources } from '../dist-ssr/entry-server.js';
 
 const path = new URL('../dist/index.html', import.meta.url);
 const template = await readFile(path, 'utf8');
@@ -29,3 +29,24 @@ for (const [route, title] of [
   await writeFile(new URL('index.html', directory), legalTemplate.replace(placeholder, `<div id="root">${document}</div>`));
 }
 console.log('Legal pages prerendered.');
+
+for (const resource of resources) {
+  const url = `https://nitoapp.online${resource.path}`;
+  const title = `${resource.title} | Nito Socios`;
+  const document = render(resource.path);
+  if ((document.match(/<h1>/g) ?? []).length !== 1) throw new Error(`Invalid resource: ${resource.path}`);
+  const page = template
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${title}</title>`)
+    .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')
+    .replace(/<meta name="description"[^>]*>/, `<meta name="description" content="${resource.description}" />`)
+    .replace(/<meta property="og:title"[^>]*>/, `<meta property="og:title" content="${title}" />`)
+    .replace(/<meta property="og:description"[^>]*>/, `<meta property="og:description" content="${resource.description}" />`)
+    .replace(/<meta name="twitter:title"[^>]*>/, `<meta name="twitter:title" content="${title}" />`)
+    .replace(/<meta name="twitter:description"[^>]*>/, `<meta name="twitter:description" content="${resource.description}" />`)
+    .replace(/<meta property="og:url"[^>]*>/, `<meta property="og:url" content="${url}" />`)
+    .replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${url}" />`);
+  const directory = new URL(`../dist${resource.path}`, import.meta.url);
+  await mkdir(directory, { recursive: true });
+  await writeFile(new URL('index.html', directory), page.replace(placeholder, `<div id="root">${document}</div>`));
+}
+console.log('Resource pages prerendered.');

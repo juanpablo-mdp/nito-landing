@@ -11,3 +11,33 @@
 .sector-grid p { font-size: 13px; }
 .sector-grid a { color: var(--blue); margin-top: 12px; }
 @media (max-width: 760px) { .sector-section { padding-bottom: 60px; } .sector-grid { grid-template-columns: 1fr; gap: 32px; } }
+
+.landing-resources, .formativo-section { padding-bottom: clamp(48px, 7vw, 85px); }
+.landing-resources h2, .formativo-panel h2 { margin: 0 0 18px; }
+.formativo-panel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 4vw, 48px);
+  padding: clamp(24px, 5vw, 56px);
+  border-radius: 24px;
+  background: #faf5ef;
+  color: #392d29;
+}
+.formativo-panel p { max-width: 60ch; }
+.formativo-panel .text-link, .formativo-resource .text-link { color: #963f33; }
+.formativo-mark { object-fit: contain; mix-blend-mode: multiply; }
+.resource-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding-block: 22px; }
+.resource-main { padding-block: clamp(36px, 7vw, 80px); }
+.resource-content { max-width: 820px; }
+.resource-content h1 { font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.1; }
+.resource-content h2 { margin-bottom: 8px; font-size: 1.35rem; }
+.resource-content p { line-height: 1.7; }
+.resource-content section { margin-block: 32px; }
+.resource-intro { font-size: 1.125rem; }
+.formativo-resource { background: #faf5ef; color: #392d29; }
+.formativo-resource .button.primary { background: #963f33; color: #fff; }
+.formativo-resource .button.primary:hover { background: #793228; }
+@media (max-width: 600px) {
+  .formativo-panel { grid-template-columns: minmax(0, 1fr); }
+}
