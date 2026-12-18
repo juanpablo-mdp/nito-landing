@@ -41,3 +41,32 @@
 @media (max-width: 600px) {
   .formativo-panel { grid-template-columns: minmax(0, 1fr); }
 }
+
+.cuotas-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 270px);
+  align-items: center;
+  gap: clamp(24px, 7vw, 90px);
+  max-width: 950px;
+  padding-top: 54px;
+  padding-bottom: 54px;
+  scroll-margin-top: 12px;
+}
+.cuotas-demo h2 { font-size: clamp(27px, 4vw, 46px); line-height: 1.12; margin: 0 0 14px; }
+.cuotas-demo p { color: var(--muted); line-height: 1.6; }
+.cuotas-demo .button { margin-top: 10px; }
+.cuotas-demo .cuotas-demo-note { font-size: 13px; margin: 10px 0 14px; }
+.cuotas-demo video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  background: #e7f2f9;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.hero-buttons { flex-wrap: wrap; }
+.hero-demo-link { white-space: normal; }
+@media (max-width: 650px) {
+  .cuotas-demo { grid-template-columns: 1fr; padding-top: 38px; padding-bottom: 26px; }
+  .cuotas-demo video { width: min(100%, 260px); justify-self: center; }
+}

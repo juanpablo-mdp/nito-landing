@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { trackTrial } from './trialAnalytics';
 import CookieBanner from './CookieBanner';
 
-const registerUrl = 'https://socios.nitoapp.online/login?action=register';
+const registerUrl = 'https://socios.nitoapp.online/login?action=register&flow=club_trial';
 const contactUrl = 'https://wa.me/5491155144268?text=Hola%2C%20quiero%20conocer%20Nito%20Socios';
 const demoUrl = `https://wa.me/5491155144268?text=${encodeURIComponent('Hola, quiero agendar una demo de Nito Socios para mi club. ¿Qué horarios tienen disponibles?')}`;
 
@@ -12,6 +13,7 @@ function Start({ children = 'Probar 30 días gratis', className = '', placement,
   const track = () => {
     const analytics = window as Window & { dataLayer?: Record<string, unknown>[] };
     analytics.dataLayer?.push({ event: 'registration_click', placement });
+    trackTrial('trial_signup_click', placement);
   };
   return <a className={secondary ? 'text-link' : `button primary ${className}`} href={registerUrl} onClick={track}>{children}<Icon name="arrow_forward" /></a>;
 }
@@ -62,12 +64,45 @@ function Dashboard() {
     <p className="demo-caption">Vista ilustrativa · Datos de ejemplo</p>
   </div>;
 }
+function CuotasDemo() {
+  const started = useRef(false);
+  return (
+    <section className="container cuotas-demo" id="ver-cuotas" aria-labelledby="cuotas-demo-title">
+      <div className="cuotas-demo-copy">
+        <h2 id="cuotas-demo-title">Mirá cómo encontrar las cuotas vencidas</h2>
+        <p>En 25 segundos vas a ver cómo filtrar los vencidos, buscar a un socio y consultar el importe en su ficha.</p>
+        <Start placement="cuotas_demo">Probar con mi club</Start>
+        <p className="cuotas-demo-note">30 días gratis, sin tarjeta.</p>
+        <a className="text-link" href={contactUrl} onClick={() => trackTrial('trial_help_click', 'cuotas_demo')}>Quiero ayuda para empezar <Icon name="north_east" /></a>
+      </div>
+      <video
+        aria-label="Demostración de Nito con cuotas y socios de ejemplo"
+        controls
+        playsInline
+        preload="none"
+        poster="/nito-demo-cuotas-portada.png"
+        width="1080"
+        height="1920"
+        onPlay={() => {
+          if (started.current) return;
+          started.current = true;
+          trackTrial('trial_demo_play', 'cuotas_demo');
+        }}
+      >
+        <source src="/nito-demo-cuotas.mp4" type="video/mp4" />
+        <a href="/nito-demo-cuotas.mp4">Ver el video de cuotas vencidas</a>
+      </video>
+    </section>
+  );
+}
+
 export function NitoLanding() {
   const [menuOpen, setMenuOpen] = useState(false);
   return <>
     <a className="skip-link" href="#contenido">Ir al contenido</a>
     <header className="header"><div className="container nav-wrap"><Brand /><nav aria-label="Navegación principal" className={menuOpen ? 'nav open' : 'nav'}>{[['#funcionalidades', 'Qué podés hacer'], ['#como-funciona', 'Cómo funciona'], ['#precios', 'Planes'], ['#formativo', 'Formativo']].map(([href, text]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{text}</a>)}</nav><div className="nav-actions"><a className="login" href="https://socios.nitoapp.online/login">Ingresar <Icon name="north_east" /></a><Start placement="header">Empezar gratis</Start><button className="menu-toggle" aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><Icon name={menuOpen ? 'close' : 'menu'} /></button></div></div></header>
-    <main id="contenido"><section className="hero" id="inicio"><div className="container hero-grid"><div className="hero-copy"><div className="eyebrow"><span className="live-dot" /> MENOS ADMINISTRACIÓN. MÁS CLUB.</div><h1>Software de gestión para <span>clubes deportivos.</span></h1><p>Ordená el padrón, las cuotas, la caja y las reservas de tu club en un solo lugar. Te acompañamos desde la configuración inicial hasta que tu equipo lo use en el día a día.</p><div className="hero-buttons"><Demo placement="hero" /><Start placement="hero" secondary /></div><div className="reassurance"><span><Icon name="check" /> Sin tarjeta de crédito</span><span><Icon name="check" /> 30 días para probarlo</span></div></div><Dashboard /></div><div className="container audience"><span>PENSADO PARA<br /><strong>TU COMUNIDAD</strong></span><div><Icon name="sports_soccer" />Clubes deportivos</div><div><Icon name="fitness_center" />Gimnasios</div><div><Icon name="self_improvement" />Estudios y academias</div><div><Icon name="sports_tennis" />Complejos deportivos</div></div></section>
+    <main id="contenido"><section className="hero" id="inicio"><div className="container hero-grid"><div className="hero-copy"><div className="eyebrow"><span className="live-dot" /> MENOS ADMINISTRACIÓN. MÁS CLUB.</div><h1>Software de gestión para <span>clubes deportivos.</span></h1><p>Ordená el padrón, las cuotas, la caja y las reservas de tu club en un solo lugar. Te acompañamos desde la configuración inicial hasta que tu equipo lo use en el día a día.</p><div className="hero-buttons"><Demo placement="hero" /><Start placement="hero" secondary /><a className="text-link hero-demo-link" href="#ver-cuotas" onClick={() => trackTrial('trial_demo_click', 'hero')}>Ver cuotas en acción <Icon name="play_circle" /></a></div><div className="reassurance"><span><Icon name="check" /> Sin tarjeta de crédito</span><span><Icon name="check" /> 30 días para probarlo</span></div></div><Dashboard /></div><div className="container audience"><span>PENSADO PARA<br /><strong>TU COMUNIDAD</strong></span><div><Icon name="sports_soccer" />Clubes deportivos</div><div><Icon name="fitness_center" />Gimnasios</div><div><Icon name="self_improvement" />Estudios y academias</div><div><Icon name="sports_tennis" />Complejos deportivos</div></div></section>
+    <CuotasDemo />
     <section className="section container" id="funcionalidades"><div className="section-heading"><div><span className="eyebrow">ORDEN PARA TU DÍA A DÍA</span><h2>Todo lo que necesitás.<br />Todo en el mismo lugar.</h2></div><p>Menos tiempo cruzando información.<br />Más claridad para tomar decisiones.</p></div><div className="features">{features.map(feature => <article className="feature" key={feature.title}><div className="feature-icon"><Icon name={feature.icon} /></div><span className="eyebrow">{feature.label}</span><h3>{feature.title}</h3><p>{feature.text}</p></article>)}</div></section>
     <section className="container sector-section" aria-labelledby="sectores-titulo"><div className="center-heading"><span className="eyebrow">UNA GESTIÓN QUE ACOMPAÑA TU ACTIVIDAD</span><h2 id="sectores-titulo">Tu comunidad tiene su forma de moverse.<br />Nito te ayuda a organizarla.</h2></div><div className="sector-grid"><article><Icon name="sports_soccer" /><h3>Software de gestión para clubes deportivos</h3><p>Centralizá el padrón de socios y las disciplinas de tu institución. Consultá el estado de las cuotas, registrá los pagos y revisá la caja sin cruzar varias planillas.</p><p>Para clubes con varias actividades, el plan Club suma socios y disciplinas ilimitados, reservas de canchas, torneos y herramientas para el equipo de trabajo.</p><a className="text-link" href="#precios">Ver planes para clubes <Icon name="arrow_forward" /></a></article><article><Icon name="fitness_center" /><h3>Sistema de gestión para gimnasios y academias</h3><p>Organizá los datos de tus alumnos, sus actividades y las cuotas mensuales. Identificá pagos pendientes y prepará recordatorios por WhatsApp para revisarlos antes de enviar.</p><p>El plan Estudio permite gestionar hasta 200 socios activos e incluye reservas, turnos y reportes. Accedé desde el navegador de tu computadora o celular.</p><a className="text-link" href="#precios">Ver planes para gimnasios <Icon name="arrow_forward" /></a></article></div></section>
     <section className="workflow" id="como-funciona" aria-labelledby="implementacion-titulo">

@@ -1,12 +1,20 @@
 import { useState, useEffect } from 'react';
 
+function shareTrialAnalyticsConsent() {
+    if (location.hostname === 'nitoapp.online' || location.hostname === 'www.nitoapp.online') {
+        document.cookie = 'nito_trial_analytics=yes; Domain=nitoapp.online; Path=/; Max-Age=15552000; Secure; SameSite=Lax';
+    }
+}
+
 export default function CookieBanner() {
     const [isVisible, setIsVisible] = useState(false);
 
     useEffect(() => {
         // Check if user has already accepted cookies
         const consent = localStorage.getItem('nito_cookie_consent');
-        if (!consent) {
+        if (consent === 'true') {
+            shareTrialAnalyticsConsent();
+        } else if (!consent) {
             // Small delay to make the animation feel natural after page load
             const timer = setTimeout(() => setIsVisible(true), 500);
             return () => clearTimeout(timer);
@@ -15,6 +23,7 @@ export default function CookieBanner() {
 
     const handleAccept = () => {
         localStorage.setItem('nito_cookie_consent', 'true');
+        shareTrialAnalyticsConsent();
         setIsVisible(false);
     };
 
