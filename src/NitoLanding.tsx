@@ -125,9 +125,8 @@ export function NitoLanding() {
       }
     }}>
       <div className="container nav-wrap">
-        <a className="header-brand" href="#inicio" aria-label="Nito Socios, inicio" onClick={() => setMenuOpen(false)}>
-          <img src="/nito-isotipo.png" alt="" width="42" height="42" />
-          <span><strong>Nito</strong> Socios</span>
+        <a className="header-brand" href="#inicio" aria-label="Nito, inicio" onClick={() => setMenuOpen(false)}>
+          <img src="/nito-logotipo.png" alt="" width="288" height="97" />
         </a>
         <nav id="landing-navigation" aria-label="Navegación principal" className={menuOpen ? 'nav open' : 'nav'}>
           {[['#funcionalidades', 'Un día de club'], ['#como-funciona', 'Cómo empezar'], ['#precios', 'Planes'], ['#formativo', 'Formativo']]
