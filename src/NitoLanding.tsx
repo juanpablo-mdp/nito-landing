@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ProductTour } from './ProductTour';
 import CookieBanner from './CookieBanner';
 import './landing-editorial.css';
+import './landing-header.css';
 
 const registerUrl = 'https://socios.nitoapp.online/login?action=register';
 const contactUrl = 'https://wa.me/5491155144268?text=Hola%2C%20quiero%20conocer%20Nito%20Socios';
@@ -117,7 +118,32 @@ export function NitoLanding() {
   const [selectedTier, setSelectedTier] = useState<CapacityTier>('200');
   return <>
     <a className="skip-link" href="#contenido">Ir al contenido</a>
-    <header className="header"><div className="container nav-wrap"><Brand /><nav aria-label="Navegación principal" className={menuOpen ? 'nav open' : 'nav'}>{[['#funcionalidades', 'Un día de club'], ['#como-funciona', 'Cómo empezar'], ['#precios', 'Planes'], ['#formativo', 'Formativo']].map(([href, text]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{text}</a>)}</nav><div className="nav-actions"><a className="login" href="https://socios.nitoapp.online/login">Ingresar <Icon name="north_east" /></a><Start placement="header">Empezar gratis</Start><button className="menu-toggle" aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}><Icon name={menuOpen ? 'close' : 'menu'} /></button></div></div></header>
+    <header className="header landing-header" onKeyDown={event => {
+      if (event.key === 'Escape' && menuOpen) {
+        setMenuOpen(false);
+        event.currentTarget.querySelector<HTMLButtonElement>('.menu-toggle')?.focus();
+      }
+    }}>
+      <div className="container nav-wrap">
+        <a className="header-brand" href="#inicio" aria-label="Nito Socios, inicio" onClick={() => setMenuOpen(false)}>
+          <img src="/nito-isotipo.png" alt="" width="42" height="42" />
+          <span><strong>Nito</strong> Socios</span>
+        </a>
+        <nav id="landing-navigation" aria-label="Navegación principal" className={menuOpen ? 'nav open' : 'nav'}>
+          {[['#funcionalidades', 'Un día de club'], ['#como-funciona', 'Cómo empezar'], ['#precios', 'Planes'], ['#formativo', 'Formativo']]
+            .map(([href, label]) => <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}
+          <a className="mobile-login" href="https://socios.nitoapp.online/login">Ingresar <Icon name="north_east" /></a>
+        </nav>
+        <div className="nav-actions">
+          <a className="login" href="https://socios.nitoapp.online/login">Ingresar <Icon name="north_east" /></a>
+          <Start placement="header">Empezar gratis</Start>
+          <button type="button" className="menu-toggle" aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-controls="landing-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>
+            <Icon name={menuOpen ? 'close' : 'menu'} />
+          </button>
+        </div>
+      </div>
+    </header>
     <main id="contenido">
       <section className="landing-intro" id="inicio">
         <div className="container intro-grid">
