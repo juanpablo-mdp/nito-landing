@@ -28,19 +28,56 @@ const features = [
   { icon: 'touch_app', title: 'Más cómodo, estés donde estés.', text: 'Navegación móvil renovada: Inicio, Socios, Asistencia y Caja a mano. El menú Más reúne el resto de las herramientas habilitadas.', label: 'GESTIÓN DESDE EL CELULAR' },
 ];
 type CapacityTier = '200' | '500' | '1000';
-const capacityOptions: { value: CapacityTier; label: string; range: string }[] = [
-  { value: '200', label: 'Hasta 200', range: 'Hasta 200 socios activos' },
-  { value: '500', label: 'Hasta 500', range: '201 a 500 socios activos' },
-  { value: '1000', label: 'Hasta 1.000', range: '501 a 1.000 socios activos' },
+const capacityOptions: { value: CapacityTier; label: string; range: string; limitLabel: string }[] = [
+  { value: '200', label: 'Hasta 200 socios', range: 'Hasta 200 socios activos', limitLabel: 'Hasta 200 socios activos' },
+  { value: '500', label: 'Hasta 500 socios', range: '201 a 500 socios activos', limitLabel: 'Hasta 500 socios activos' },
+  { value: '1000', label: 'Hasta 1.000 socios', range: '501 a 1.000 socios activos', limitLabel: 'Hasta 1.000 socios activos' },
 ];
 const tierPrices: Record<'Club' | 'Club Pro', Record<CapacityTier, string>> = {
   Club: { '200': '45.000', '500': '69.000', '1000': '99.000' },
   'Club Pro': { '200': '74.900', '500': '98.900', '1000': '128.900' },
 };
 const plans = [
-  { name: 'Estudio', desc: 'Para gimnasios, academias y estudios.', price: '24.000', tiered: false, features: ['Hasta 200 socios activos', 'Personalización con tu logo', 'Reservas y turnos', 'Reportes y WhatsApp directo'] },
-  { name: 'Club', desc: 'Para clubes con varias actividades.', price: '45.000', tiered: true, features: ['Capacidad según tramo (hasta 1.000 socios activos)', 'Disciplinas ilimitadas', 'Caja, arqueos y rendiciones', 'Portal del socio y acceso QR / DNI', 'Canchas, torneos y liquidación de staff'] },
-  { name: 'Club Pro', desc: 'Para sumar cobros online y seguimiento automático.', price: '74.900', tiered: true, features: ['Todo lo incluido en Club', 'Cobros online con Mercado Pago', 'Débito automático recurrente', 'Pago desde el portal del socio', 'Recordatorios automáticos por email'] },
+  {
+    name: 'Estudio',
+    desc: 'Para gimnasios, academias y estudios.',
+    price: '24.000',
+    tiered: false,
+    maxTier: '200' as CapacityTier,
+    features: [
+      'Hasta 200 socios activos',
+      'Padrón, cuotas y seguimiento de pagos',
+      'Reservas, turnos y tu logo',
+      'Reportes y WhatsApp directo',
+    ],
+  },
+  {
+    name: 'Club',
+    desc: 'Para clubes con varias actividades y equipo.',
+    price: '45.000',
+    tiered: true,
+    featured: true,
+    ribbon: 'MÁS ELEGIDO',
+    features: [
+      'Todo lo de Estudio + disciplinas ilimitadas',
+      'Caja, arqueos y rendiciones',
+      'Portal del socio y acceso QR / DNI',
+      'Canchas, torneos y liquidación de staff',
+    ],
+  },
+  {
+    name: 'Club Pro',
+    desc: 'Para automatizar cobros online y reducir la morosidad.',
+    price: '74.900',
+    tiered: true,
+    features: [
+      'Todo lo incluido en Club',
+      'Cobros online con Mercado Pago',
+      'Débito automático recurrente',
+      'Pago directo desde el portal del socio',
+      'Recordatorios automáticos por email',
+    ],
+  },
 ];
 const faqs = [
   ['¿Cómo empiezo?', 'Creá tu cuenta, completá los datos de tu institución y empezá a cargar tus socios y actividades. Tenés 30 días para probar Nito sin tarjeta de crédito.'],
@@ -79,7 +116,66 @@ export function NitoLanding() {
     <section className="section container" id="funcionalidades"><div className="section-heading"><div><span className="eyebrow">ORDEN PARA TU DÍA A DÍA</span><h2>Todo lo que necesitás.<br />Todo en el mismo lugar.</h2></div><p>Menos tiempo cruzando información.<br />Más claridad para tomar decisiones.</p></div><div className="features">{features.map(feature => <article className="feature" key={feature.title}><div className="feature-icon"><Icon name={feature.icon} /></div><span className="eyebrow">{feature.label}</span><h3>{feature.title}</h3><p>{feature.text}</p></article>)}</div></section>
     <section className="container sector-section" aria-labelledby="sectores-titulo"><div className="center-heading"><span className="eyebrow">UNA GESTIÓN QUE ACOMPAÑA TU ACTIVIDAD</span><h2 id="sectores-titulo">Tu comunidad tiene su forma de moverse.<br />Nito te ayuda a organizarla.</h2></div><div className="sector-grid"><article><Icon name="sports_soccer" /><h3>Software de gestión para clubes deportivos</h3><p>Centralizá el padrón de socios y las disciplinas de tu institución. Consultá el estado de las cuotas, registrá los pagos y revisá la caja sin cruzar varias planillas.</p><p>Para clubes con varias actividades, el plan Club suma tramos de hasta 1.000 socios activos, disciplinas ilimitadas, reservas de canchas, torneos y herramientas para el equipo de trabajo.</p><a className="text-link" href="#precios">Ver planes para clubes <Icon name="arrow_forward" /></a></article><article><Icon name="fitness_center" /><h3>Sistema de gestión para gimnasios y academias</h3><p>Organizá los datos de tus alumnos, sus actividades y las cuotas mensuales. Identificá pagos pendientes y prepará recordatorios por WhatsApp para revisarlos antes de enviar.</p><p>El plan Estudio permite gestionar hasta 200 socios activos e incluye reservas, turnos y reportes. Accedé desde el navegador de tu computadora o celular.</p><a className="text-link" href="#precios">Ver planes para gimnasios <Icon name="arrow_forward" /></a></article></div></section>
     <section className="workflow" id="como-funciona"><div className="container workflow-grid"><div><span className="eyebrow">UN CAMBIO QUE SE NOTA</span><h2>De “¿quién pagó?”<br />a tenerlo todo claro.</h2><p>No necesitás cambiar tu forma de trabajar de un día para el otro. Empezá por lo esencial y sumá herramientas a medida que las necesitás.</p><Start placement="workflow">Crear mi cuenta gratis</Start></div><div className="steps">{[['01', 'Creá el espacio de tu club', 'Registrá tu institución y organizá tus actividades.'], ['02', 'Sumá a tus socios', 'Centralizá sus datos y tené sus cuotas a mano.'], ['03', 'Tomá el control de tus cobros', 'Registrá pagos, revisá pendientes y consultá tu caja.']].map(([number, title, text]) => <div className="step" key={number}><span>{number}</span><div><h3>{title}</h3><p>{text}</p></div></div>)}</div></div></section>
-    <section className="section container" id="precios"><div className="center-heading"><span className="eyebrow">UN PLAN PARA CADA ETAPA</span><h2>Primero probalo.<br />Después, elegí cómo seguir.</h2><p>30 días gratis, sin tarjeta de crédito y con acompañamiento de implementación.</p><div style={{ display: 'inline-flex', gap: '6px', padding: '4px', marginTop: '16px', borderRadius: '999px', border: '1px solid var(--border, #e2e8f0)', background: 'var(--surface, #f8fafc)' }} role="group" aria-label="Selector de capacidad de socios activos">{capacityOptions.map(opt => <button key={opt.value} type="button" onClick={() => setSelectedTier(opt.value)} style={{ padding: '6px 14px', borderRadius: '999px', border: 'none', fontSize: '13px', fontWeight: 600, cursor: 'pointer', background: selectedTier === opt.value ? '#2563eb' : 'transparent', color: selectedTier === opt.value ? '#ffffff' : 'inherit' }}>{opt.label}</button>)}</div></div><div className="plans">{plans.map((plan, index) => { const displayPrice = plan.tiered ? tierPrices[plan.name as 'Club' | 'Club Pro'][selectedTier] : plan.price; const activeRange = capacityOptions.find(o => o.value === selectedTier)?.range; return <article className={`plan ${index === 1 ? 'featured' : ''}`} key={plan.name}>{index === 1 && <span className="plan-ribbon">PARA UN CLUB EN MOVIMIENTO</span>}<h3>{plan.name}</h3><p>{plan.desc}</p><div className="price">${displayPrice}<span>ARS / mes</span></div>{plan.tiered && <p style={{ fontSize: '12px', opacity: 0.75, marginTop: '-8px', marginBottom: '12px' }}>{activeRange}</p>}<Start placement={`plan_${plan.name}_${plan.tiered ? selectedTier : '200'}`}>Probar gratis</Start><div className="plan-rule" /><ul>{plan.features.map(item => <li key={item}><Icon name="check" />{item}</li>)}</ul></article>; })}</div><div style={{ marginTop: '24px', padding: '24px', borderRadius: '16px', border: '1px solid var(--border, #e2e8f0)', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}><div style={{ maxWidth: '640px' }}><span className="eyebrow">INSTITUCIONAL · MÁS DE 1.000 SOCIOS</span><h3 style={{ margin: '6px 0 8px' }}>Institucional</h3><p style={{ margin: 0 }}>Para instituciones con más de 1.000 socios o necesidades de operación en varias sedes. Desarrollamos una propuesta comercial adaptada a tu organización.</p></div><a className="btn-secondary" href={contactUrl} target="_blank" rel="noopener noreferrer" style={{ padding: '12px 20px', borderRadius: '10px', fontWeight: 600, textDecoration: 'none', border: '1px solid #2563eb', color: '#2563eb' }}>Solicitar propuesta <Icon name="north_east" /></a></div><p className="pricing-note">¿Necesitás ayuda para elegir o querés cotizar pago anual? <a href={contactUrl} target="_blank" rel="noopener noreferrer">Hablemos por WhatsApp <Icon name="north_east" /></a></p></section>
+    <section className="section container" id="precios">
+      {(() => {
+        const activeOption = capacityOptions.find(o => o.value === selectedTier) ?? capacityOptions[0];
+        const visiblePlans = plans.filter(p => !p.maxTier || p.maxTier === selectedTier);
+        return <>
+          <div className="center-heading">
+            <span className="eyebrow">UN PLAN PARA CADA ETAPA</span>
+            <h2>Primero probalo.<br />Después, elegí cómo seguir.</h2>
+            <p>30 días gratis, sin tarjeta de crédito y con acompañamiento de implementación.</p>
+            <div className="tier-picker">
+              <span className="tier-picker-label">¿Cuántos socios activos tiene tu institución?</span>
+              <div className="tier-toggle" role="group" aria-label="Selector de capacidad de socios activos">
+                {capacityOptions.map(opt => (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    aria-pressed={selectedTier === opt.value}
+                    className={selectedTier === opt.value ? 'tier-btn active' : 'tier-btn'}
+                    onClick={() => setSelectedTier(opt.value)}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+              {selectedTier !== '200' && (
+                <p className="tier-picker-hint">Mostrando planes disponibles para {activeOption.range.toLowerCase()}.</p>
+              )}
+            </div>
+          </div>
+          <div className={`plans ${visiblePlans.length === 2 ? 'plans--two' : ''}`}>
+            {visiblePlans.map(plan => {
+              const displayPrice = plan.tiered ? tierPrices[plan.name as 'Club' | 'Club Pro'][selectedTier] : plan.price;
+              const capacityText = plan.tiered ? activeOption.range : 'Hasta 200 socios activos';
+              const planFeatures = plan.name === 'Club' ? [activeOption.limitLabel, ...plan.features] : plan.features;
+              return (
+                <article className={`plan ${plan.featured ? 'featured' : ''}`} key={plan.name}>
+                  {plan.ribbon && <span className="plan-ribbon">{plan.ribbon}</span>}
+                  <h3>{plan.name}</h3>
+                  <p>{plan.desc}</p>
+                  <div className="price">${displayPrice}<span>ARS / mes</span></div>
+                  <p className="plan-capacity">{capacityText}</p>
+                  <Start placement={`plan_${plan.name}_${plan.tiered ? selectedTier : '200'}`}>Probar gratis</Start>
+                  <div className="plan-rule" />
+                  <ul>{planFeatures.map(item => <li key={item}><Icon name="check" />{item}</li>)}</ul>
+                </article>
+              );
+            })}
+          </div>
+          <div className="institutional-card">
+            <div className="institutional-copy">
+              <span className="eyebrow">INSTITUCIONAL · MÁS DE 1.000 SOCIOS</span>
+              <h3>Institucional</h3>
+              <p>Para instituciones con más de 1.000 socios o necesidades de operación en varias sedes. Desarrollamos una propuesta comercial adaptada a tu organización.</p>
+            </div>
+            <a className="institutional-cta" href={contactUrl} target="_blank" rel="noopener noreferrer">Solicitar propuesta <Icon name="north_east" /></a>
+          </div>
+          <p className="pricing-note">¿Necesitás ayuda para elegir o querés cotizar pago anual? <a href={contactUrl} target="_blank" rel="noopener noreferrer">Hablemos por WhatsApp <Icon name="north_east" /></a></p>
+        </>;
+      })()}
+    </section>
     <section className="container landing-resources" id="recursos">
       <h2>Recursos para administrar tu club</h2>
       <div className="sector-grid">
